@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handy Man Services | Building, Renovations & Painting Experts</title>
+    <meta name="description" content="Handy Man Services offers expert building, painting, roofing, tiling, paving, and home renovations. Affordable rates & free quotes. Call Justice 063 455 6840.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E63946', // Red
+                        secondary: '#FFD166', // Yellow
+                        dark: '#1A1A1A', // Black
+                        light: '#F8F9FA' // White
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS for elements that need more styling than Tailwind provides */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 90vh;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #FFD166;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active-nav::after {
+            width: 100%;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans bg-light text-dark">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-primary">
+                        <span class="text-secondary">Handy</span>Man Services
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-dark focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link active-nav text-dark font-medium">Home</a>
+                    <a href="#about" class="nav-link text-dark font-medium">About</a>
+                    <a href="#services" class="nav-link text-dark font-medium">Services</a>
+                    <a href="#testimonials" class="nav-link text-dark font-medium">Testimonials</a>
+                    <a href="#contact" class="nav-link text-dark font-medium">Contact</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden py-4">
+                <a href="#home" class="block py-2 text-dark font-medium">Home</a>
+                <a href="#about" class="block py-2 text-dark font-medium">About</a>
+                <a href="#services" class="block py-2 text-dark font-medium">Services</a>
+                <a href="#testimonials" class="block py-2 text-dark font-medium">Testimonials</a>
+                <a href="#contact" class="block py-2 text-dark font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero flex items-center justify-center text-white pt-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Affordable, Reliable Handyman Services You Can Trust</h1>
+            <p class="text-xl md:text-2xl mb-8">From small fixes to full renovations – no job is too big or too small.</p>
+            <p class="text-lg mb-12 max-w-3xl mx-auto">We provide affordable, expert solutions in building, painting, tiling, roofing, and renovations to keep your property in top condition.</p>
+            <a href="#contact" class="bg-primary hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 inline-block">
+                Request a Free Quote
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-primary">About Handy Man Services</h2>
+                    <p class="text-lg mb-6">Handy Man Services, led by Justice, is your trusted partner for property maintenance, repairs, and renovations. With a focus on quality, affordability, and reliability, we make sure your home or business is in safe hands.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-lg font-medium">Affordable rates with no hidden costs</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-lg font-medium">Free quotes for all projects</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-lg font-medium">All jobs handled - big or small</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-lg font-medium">Professional and reliable service</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Handyman at work" 
+                         class="rounded-lg shadow-xl w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">Our Services</h2>
+                <p class="text-xl max-w-2xl mx-auto">We cover a wide range of handyman and renovation services to meet all your property needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Building & Home Renovations" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Building & Home Renovations</h3>
+                        <p class="text-gray-700 mb-4">From small repairs to large projects, we handle all aspects of building and home renovations with precision and care.</p>
+                        <a href="#contact" class="text-secondary font-medium hover:underline">Get a quote →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2034&q=80" 
+                         alt="Interior & Exterior Painting" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Interior & Exterior Painting</h3>
+                        <p class="text-gray-700 mb-4">Quality finishes that last. We use premium paints and techniques to transform your spaces inside and out.</p>
+                        <a href="#contact" class="text-secondary font-medium hover:underline">Get a quote →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Concrete & Paving" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Concrete & Paving</h3>
+                        <p class="text-gray-700 mb-4">Durable paving and concrete work for driveways, patios, walkways and more to enhance your outdoor spaces.</p>
+                        <a href="#contact" class="text-secondary font-medium hover:underline">Get a quote →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1600586732975-8a0d6fe6a0c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Tiling" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Tiling</h3>
+                        <p class="text-gray-700 mb-4">Precise tiling for kitchens, bathrooms, and floors with attention to detail and quality craftsmanship.</p>
+                        <a href="#contact" class="text-secondary font-medium hover:underline">Get a quote →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1916&q=80" 
+                         alt="Woodwork & Vanishing" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Woodwork & Varnishing</h3>
+                        <p class="text-gray-700 mb-4">High-quality woodwork and varnishing for furniture and interiors to restore or enhance wooden surfaces.</p>
+                        <a href="#contact" class="text-secondary font-medium hover:underline">Get a quote →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                         alt="Roof Cleaning & Repainting" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Roof Cleaning & Repainting</h3>
+                        <p class="text-gray-700 mb-4">Extend your roof's life and improve appearance with our professional cleaning, rubberizing, and repainting services.</p>
+                        <a href="#contact" class="text-secondary font-medium hover:underline">Get a quote →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">What Our Clients Say</h2>
+                <p class="text-xl max-w-2xl mx-auto">Don't just take our word for it - hear from our satisfied customers</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-8 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"Justice and his team did an amazing job with our painting project – professional and affordable. They showed up on time, worked efficiently, and left the place spotless."</p>
+                    <div class="flex items-center">
+                        <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                            <span class="font-bold">SK</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sipho K.</h4>
+                            <p class="text-gray-600">Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-8 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"Our paving looks fantastic. Reliable service and great results. They completed the job ahead of schedule and within our budget. Will definitely use them again for future projects."</p>
+                    <div class="flex items-center">
+                        <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                            <span class="font-bold">AL</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Amanda L.</h4>
+                            <p class="text-gray-600">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-8 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"From tiling to roof cleaning, they handled it all. Highly recommended. Their attention to detail and quality workmanship is exceptional. Will be calling them for all our maintenance needs."</p>
+                    <div class="flex items-center">
+                        <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                            <span class="font-bold">JM</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Johan M.</h4>
+                            <p class="text-gray-600">Property Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+                <p class="text-xl max-w-2xl mx-auto">Ready to start your project? Contact us today for a free quote!</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fas fa-user text-2xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold">Contact Person</h4>
+                                <p>Justice</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fas fa-phone-alt text-2xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold">Phone/WhatsApp</h4>
+                                <p>063 455 6840</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fab fa-facebook text-2xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold">Facebook</h4>
+                                <a href="https://web.facebook.com/profile.php?id=61561098905257" target="_blank" class="hover:underline">Handy Man Services</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 text-secondary">
+                                <i class="fas fa-map-marker-alt text-2xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold">Service Areas</h4>
+                                <p>Uitenhage, Port Elizabeth and surrounding areas</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <h3 class="text-2xl font-bold mb-6">Quick Actions</h3>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="tel:0634556840" class="bg-secondary hover:bg-yellow-500 text-dark font-bold py-3 px-6 rounded-full transition duration-300 inline-flex items-center">
+                                <i class="fas fa-phone mr-2"></i> Call Now
+                            </a>
+                            <a href="https://wa.me/27634556840" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 inline-flex items-center">
+                                <i class="fab fa-whatsapp mr-2"></i> WhatsApp Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST" class="bg-white text-dark rounded-lg shadow-xl p-8">
+                        <input type="hidden" name="_subject" value="New Contact Form Submission">
+                        <input type="hidden" name="_template" value="table">
+                        
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-bold mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-bold mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 font-bold mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="service" class="block text-gray-700 font-bold mb-2">Service Needed</label>
+                            <select id="service" name="service" 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Select a service</option>
+                                <option value="Building & Renovations">Building & Renovations</option>
+                                <option value="Painting">Painting</option>
+                                <option value="Concrete & Paving">Concrete & Paving</option>
+                                <option value="Tiling">Tiling</option>
+                                <option value="Woodwork & Varnishing">Woodwork & Varnishing</option>
+                                <option value="Roof Services">Roof Cleaning & Repainting</option>
+                                <option value="Gutter Cleaning">Gutter Cleaning</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-bold mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" 
+                                      class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <div class="h-96 w-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.225390204979!2d25.39621531521439!3d-33.96955598062884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e7ad5628b211f25%3A0x5d1a3f1a7b1d1b1d!2sUitenhage%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1620000000000!5m2!1sen!2sza" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="text-2xl font-bold text-primary mb-2">
+                        <span class="text-secondary">Handy</span>Man Services
+                    </div>
+                    <p class="text-gray-400">Affordable, reliable handyman services you can trust.</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-12 space-y-4 md:space-y-0">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-secondary">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="hover:text-primary transition duration-300">Home</a></li>
+                            <li><a href="#about" class="hover:text-primary transition duration-300">About</a></li>
+                            <li><a href="#services" class="hover:text-primary transition duration-300">Services</a></li>
+                            <li><a href="#testimonials" class="hover:text-primary transition duration-300">Testimonials</a></li>
+                            <li><a href="#contact" class="hover:text-primary transition duration-300">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-secondary">Services</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#services" class="hover:text-primary transition duration-300">Building & Renovations</a></li>
+                            <li><a href="#services" class="hover:text-primary transition duration-300">Painting</a></li>
+                            <li><a href="#services" class="hover:text-primary transition duration-300">Paving</a></li>
+                            <li><a href="#services" class="hover:text-primary transition duration-300">Tiling</a></li>
+                            <li><a href="#services" class="hover:text-primary transition duration-300">Roof Services</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-secondary">Contact</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-phone-alt mr-2 text-primary"></i>
+                                <a href="tel:0634556840" class="hover:text-primary transition duration-300">063 455 6840</a>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fab fa-whatsapp mr-2 text-primary"></i>
+                                <a href="https://wa.me/27634556840" class="hover:text-primary transition duration-300">WhatsApp</a>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fab fa-facebook mr-2 text-primary"></i>
+                                <a href="https://web.facebook.com/profile.php?id=61561098905257" target="_blank" class="hover:text-primary transition duration-300">Facebook</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 Handy Man Services. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', function() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 300)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active-nav');
+                }
+            });
+        });
+
+        // Form submission
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(contactForm);
+                
+                fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Thank you for your message! We will get back to you soon.');
+                        contactForm.reset();
+                    } else {
+                        throw new Error('Network response was not ok');
+                    }
+                })
+                .catch(error => {
+                    alert('There was a problem sending your message. Please try again later.');
+                    console.error('Error:', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
